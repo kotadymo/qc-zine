@@ -49,3 +49,7 @@
 - 本編: blog-img の qc/images/qc-001.webp〜qc-070.webp。発展編: qc/advanced/qc-a001.webp 等。
 - 最初のh2直前に挿入。画像が存在しない段階では未公開URLを実画像として挿入しない。
 - 映画のロゴや画面、固有のキャラクターデザインを無断複製しない。
+
+## 共通吹き出しCSSの厳守（ユーザー指定）
+
+ITIL・PMBOK編と同じ吹き出しCSSを使用する。色、余白、左右配置、丸型アイコン、PC 66px・スマートフォン48px（600px以下）の寸法を変更しない。PMBOK編の共通吹き出し・表CSSを基準に、記事のスコープだけ `.qc-series-article` に置換し、最終的な文字色指定も継承する。QC専用の新しい吹き出しデザインは作らない。記事のルートは `<article class="qc-series-article">`、会話は既存の `dialogue`、`dialogue-line--maki`、`dialogue-line--ai`、`dialogue-avatar`、`dialogue-bubble`、`dialogue-message` を使用する。画像のみ確定済みの馬木まき・カカオ博士のURLに変更する。CSSは `blog/css/blogger-dialogue.css` に保存し、Bloggerの追加CSSに登録する。実際のテーマへの反映・表示確認は未実施。
