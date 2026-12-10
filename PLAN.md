@@ -1,6 +1,6 @@
 # QC検定で挑むチャーリーとチョコレート工場 — 全体制作計画
 
-策定日: 2026-12-10 / v0.3 / 出題範囲割当・発展編計画・キャラクター確定（執筆前）
+策定日: 2026-12-10 / v0.4 / 執筆・表示・共通データ方針承認済み（執筆前）
 
 ## 1. 企画概要
 
@@ -259,3 +259,10 @@ scripts/
   - カカオ博士：https://raw.githubusercontent.com/kotadymo/blog-img/main/qc/icon/icon-doctor.webp
 - 画像を複製せず上記の直接画像URLを img src に指定する。Bloggerの共通CSSに合わせ、既存シリーズと同じ dialogue / dialogue-line--maki / dialogue-line--ai / dialogue-avatar / dialogue-bubble / dialogue-message を使用し、alt と話者名を明記する。
 - 第001話で会話の配置・文体・スマートフォン表示を確認してから全話に展開する。アイキャッチは別途制作する。
+
+## 12. v0.4 執筆準備方針（ユーザー承認済み）
+
+- [執筆・表示仕様](docs/editorial-guidelines.md)：キャラクターの性格・口調、物語の連続性、MathJax・Pythonによる数式と図表、Blogger用HTML、アイキャッチのデザイン規則。
+- [共通演習データ設計](docs/calculations-and-datasets.md)：板チョコレート100g、教材規格98〜102g、A/B/Cライン、工程条件・不適合・改善前後のデータ管理。
+- タイトル案：QC検定で挑むチャーリーとチョコレート工場 ～馬木まき、不良品ゼロを目指します！～。
+- 次工程は公式補助資料の追加照合と第001話の試作・レビュー。詳細プロット・実際の演習データ・描画コードは執筆に合わせて具体化する。MathJax等のBloggerテーマへの実装・表示確認は未実施。
