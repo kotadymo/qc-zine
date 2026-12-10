@@ -266,3 +266,7 @@ scripts/
 - [共通演習データ設計](docs/calculations-and-datasets.md)：板チョコレート100g、教材規格98〜102g、A/B/Cライン、工程条件・不適合・改善前後のデータ管理。
 - タイトル案：QC検定で挑むチャーリーとチョコレート工場 ～馬木まき、不良品ゼロを目指します！～。
 - 次工程は公式補助資料の追加照合と第001話の試作・レビュー。詳細プロット・実際の演習データ・描画コードは執筆に合わせて具体化する。MathJax等のBloggerテーマへの実装・表示確認は未実施。
+
+## 共通吹き出しCSSの厳守（ユーザー指定）
+
+ITIL・PMBOK編と同じ吹き出しCSSを使用する。色、余白、左右配置、丸型アイコン、PC 66px・スマートフォン48px（600px以下）の寸法を変更しない。PMBOK編の共通吹き出し・表CSSを基準に、記事のスコープだけ `.qc-series-article` に置換し、最終的な文字色指定も継承する。QC専用の新しい吹き出しデザインは作らない。記事のルートは `<article class="qc-series-article">`、会話は既存の `dialogue`、`dialogue-line--maki`、`dialogue-line--ai`、`dialogue-avatar`、`dialogue-bubble`、`dialogue-message` を使用する。画像のみ確定済みの馬木まき・カカオ博士のURLに変更する。CSSは `blog/css/blogger-dialogue.css` に保存し、Bloggerの追加CSSに登録する。実際のテーマへの反映・表示確認は未実施。
