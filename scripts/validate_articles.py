@@ -17,6 +17,7 @@ EXERCISE = re.compile(rf"({CHOICES})\s*<details\b[^>]*>(.*?)</details>", re.S)
 EXAM_SECTION = re.compile(r"<h2>大問(\d+)[^<]*</h2>(.*?)(?=<h2>|$)", re.S)
 EXAM_QUESTION = re.compile(r"<h[34]>(\d+-\d+)[^<]*</h[34]>\s*(<ol\b[^>]*>.*?</ol>)", re.S)
 EXAM_KEY = re.compile(r"<strong>(\d+-\d+)[：:]\s*正解\s*([0-9]+)")
+EXAM_EXTRA = re.compile(r"<h4>追加([A-C]|\d{2})[：:][^<]*</h4>\s*<p>.*?</p>\s*<details\b[^>]*>\s*<summary>.*?</summary>\s*<p>(.+?)</p>\s*</details>", re.S)
 ANSWER = re.compile(r"正解\s*[:：]?\s*([0-9]+)")
 MATH = re.compile(r"\\(\(|\)|\[|\])")
 NEXT_EPISODE = re.compile(r"次回[、：:\s]*第\s*(\d{1,3})\s*話(?:「([^」]+)」)?")
@@ -82,7 +83,7 @@ def metrics(text):
     characters = len(re.sub(r"\s+", "", "".join(parsed.visible)))
     exam = exam_sections(text)
     questions = sum(len(EXAM_QUESTION.findall(section)) for _, section in exam)
-    return parsed, characters, questions if exam else len(EXERCISE.findall(text))
+    return parsed, characters, questions + len(EXAM_EXTRA.findall(text)) if exam else len(EXERCISE.findall(text))
 
 
 def validate_math(text):
@@ -146,7 +147,13 @@ def validate(post, learning_units, title_by_episode):
         errors.append("expected one eyecatch insertion marker")
     exam = exam_sections(text)
     if ep == "069":
-        if len(exam) != parsed.counts["details"] or parsed.counts["summary"] != len(exam):
+        extra = EXAM_EXTRA.findall(text)
+        expected_extra = ["A", "B", "C"] + [str(i) for i in range(16, 51)]
+        if [key for key, _ in extra] != expected_extra:
+            errors.append("unexpected mock exam supplementary question sequence")
+        if any(not unescape(re.sub(r"<[^>]+>", "", answer)).strip() for _, answer in extra):
+            errors.append("empty supplementary answer")
+        if len(exam) + len(extra) != parsed.counts["details"] or parsed.counts["summary"] != len(exam) + len(extra):
             errors.append("missing or mismatched mock exam answer groups")
         if [section for section, _ in exam] != ["1", "2", "3"]:
             errors.append("expected three mock exam sections")
