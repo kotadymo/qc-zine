@@ -36,3 +36,11 @@
 - Major指摘006-MAJ-01を修正。再レビューで問題文の明確さと正答の一意性を確認すること。
 - Blogger上での実表示、アイキャッチ画像、外部アイコンの配信確認は未実施。
 - 記事以外のファイルとGit履歴は変更していない。
+
+## 2026-12-11 Phase 2 follow-up
+
+### 006-MAJ-02 — 練習問題2・3の回答指示を明確化
+
+独立再レビューPASSは歴史的判定として維持する。シリーズ内の設問形式をそろえる追跡修正として、問題2「SDCAの目的」に「SDCAの目的を表すものはどれでしょうか」、問題3「3ムと5S」に「3ムと5Sの説明として適切なのはどれでしょうか」を追加。選択肢・キー1、1は変更なし。ステータスを「第3稿／再レビュー待ち／Blogger未投稿」に更新。
+
+`PYTHONDONTWRITEBYTECODE=1 python3 scripts/validate_articles.py --episode 6`: Articles 1、Questions 3、Characters 4169、Errors 0、Warnings 0。
