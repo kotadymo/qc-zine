@@ -49,8 +49,8 @@ def main():
     chart(mon.mean(axis=1),xbar,xbar-1.427*sbar,xbar+1.427*sbar,"037-xbar-s-mean","Group mean (g)")
     chart(mon.std(axis=1,ddof=1),sbar,0,2.089*sbar,"037-s","Sample SD (g)")
     x=np.array([float(r["weight_g"]) for r in read("spc_individual")])
-    # First 20 observations define reference; all points displayed.
-    cl=x[:20].mean();mrbar=np.abs(np.diff(x[:20])).mean()
+    # First 25 observations define reference; all points displayed.
+    cl=x[:25].mean();mrbar=np.abs(np.diff(x[:25])).mean()
     chart(x,cl,cl-2.66*mrbar,cl+2.66*mrbar,"038-individual","Weight (g)")
     chart(np.abs(np.diff(x)),mrbar,0,3.267*mrbar,"038-moving-range","Moving range (g)")
     for mode in ("fixed","variable"):
