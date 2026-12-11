@@ -7,6 +7,7 @@ No network, no article edits, no git push.
 import argparse
 import csv
 import html
+from io import BytesIO
 import re
 from pathlib import Path
 import warnings
@@ -395,7 +396,6 @@ def render_svg(fragment, path, font, width):
     from matplotlib.transforms import Affine2D
     from matplotlib.path import Path as MPath
     from matplotlib.font_manager import FontProperties
-    import copy
     imgs=[]
     for raw in SVG_RE.findall(fragment):
         root=ET.fromstring(raw)
@@ -428,10 +428,21 @@ def render_svg(fragment, path, font, width):
         walk(root,{})
         ET.register_namespace("", "http://www.w3.org/2000/svg")
         raw=ET.tostring(root,encoding="utf-8")
-        with fitz.open(stream=raw,filetype="svg") as doc:
-            page=doc[0];scale=width/page.rect.width
-            pix=page.get_pixmap(matrix=fitz.Matrix(scale,scale),alpha=False)
-            imgs.append(Image.frombytes("RGB",(pix.width,pix.height),pix.samples))
+        if any(element.tag == ns+"marker" for element in root.iter()):
+            # MuPDF drops marker arrowheads, which encode direction in these diagrams.
+            import resvg_py
+
+            rendered = resvg_py.svg_to_bytes(
+                svg_string=raw.decode("utf-8"), width=width, background="white",
+                skip_system_fonts=True,
+            )
+            with Image.open(BytesIO(rendered)) as marker_image:
+                imgs.append(marker_image.convert("RGB"))
+        else:
+            with fitz.open(stream=raw,filetype="svg") as doc:
+                page=doc[0];scale=width/page.rect.width
+                pix=page.get_pixmap(matrix=fitz.Matrix(scale,scale),alpha=False)
+                imgs.append(Image.frombytes("RGB",(pix.width,pix.height),pix.samples))
     if not imgs:raise ValueError("SVG not found")
     canvas=Image.new("RGB",(width,sum(im.height for im in imgs)+12*(len(imgs)-1)),"white")
     y=0

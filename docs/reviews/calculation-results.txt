@@ -1,0 +1,61 @@
+008–009,012,014,022–024,064,068–070 baseline | n=600 | nonconforming=132 | defects=151 | rate=0.22 | categories=[16, 9, 67, 21, 38]
+009,064 baseline | order=[crack, packaging, deformation, underweight, overweight] | cumulative=[0.443708609, 0.695364238, 0.834437086, 0.940397351, 1]
+022–028,064,070 baseline/A | n=200 | avg=100.0467 | variance=0.461814181 | sd=0.679569114 | se=0.0480527929 | nonconforming=30
+022–028,064,070 baseline/B | n=200 | avg=99.47165 | variance=1.04578169 | sd=1.02263468 | se=0.0723111916 | nonconforming=65
+022–028,064,070 baseline/C | n=200 | avg=100.36715 | variance=0.805891837 | sd=0.897714786 | se=0.0634780213 | nonconforming=37
+008–009,012,014,022–024,064,068–070 final | n=600 | nonconforming=40 | defects=40 | rate=0.0666666667 | categories=[0, 0, 13, 18, 9]
+009,064 final | order=[deformation, crack, packaging, underweight, overweight] | cumulative=[0.45, 0.775, 1, 1, 1]
+022–028,064,070 final/A | n=200 | avg=100.0132 | variance=0.215073126 | sd=0.463759771 | se=0.0327927679 | nonconforming=11
+022–028,064,070 final/B | n=200 | avg=99.97015 | variance=0.233491937 | sd=0.483210034 | se=0.0341681092 | nonconforming=12
+022–028,064,070 final/C | n=200 | avg=100.11375 | variance=0.221633606 | sd=0.470779785 | se=0.0332891578 | nonconforming=17
+024–027 theoretical | normal_outside_2sd=0.0455002639 | binomial_10_p01=[0.34867844, 0.387420489, 0.193710245, 0.057395628] | poisson_mean1=[0.367879441, 0.367879441, 0.183939721] | t_975_df5_10_30=[2.57058184, 2.22813885, 2.04227246]
+029–030 one mean | n=24 | avg=100.56625 | sd=0.814786248 | t=3.40463175 | df=23 | p=0.00243107948 | ci=[100.222196, 100.910304]
+031 one variance | avg=100.156 | ss=17.9894 | variance=0.749558333 | chi_square=28.1084375 | df=24 | p=0.510985381 | critical=[12.4011502, 39.364077] | ci=[0.457000427, 1.45062351]
+032 ind_A/ind_B | n=[24, 24] | avg=[100.128333, 99.7] | variance=[0.603223188, 0.435669565] | t=2.058743 | df=46 | p=0.0452076062 | ci=[0.00953881551, 0.847127851]
+033 ind_A/ind_B dataset | ratio=1.38458877 | df=[23, 23] | critical=[0.432593199, 2.31164059] | p=0.441191518 | ci=[0.598963687, 3.20067161]
+032 unequal_A/unequal_B | n=[18, 22] | avg=[100.025, 99.6509091] | variance=[0.129191176, 1.05584675] | t=1.59266485 | df=27.0046394 | p=0.122874735 | ci=[-0.107846626, 0.856028444]
+033 unequal_A/unequal_B dataset | ratio=8.17274664 | df=[21, 17] | critical=[0.402692674, 2.59997943] | p=5.58825997e-05 | ci=[3.14338897, 20.2952454]
+032 paired after-minus-before | delta=0.296 | t=5.46964753 | df=19 | p=2.81559813e-05 | ci=[0.182732167, 0.409267833]
+034 one proportion after trial | p_hat=0.078125 | z=-1.30437299 | wilson=[0.053475111, 0.112783586]
+034,065 one count rate after trial | rate=0.096875 | z=-2.45373864 | ci=[0.0627730699, 0.13097693]
+034,065 trial nonconforming | rates=[0.156, 0.078125] | difference=0.077875 | z=2.92223566 | p=0.00347528485 | ci=[0.0241375505, 0.13161245]
+065,069 final nonconforming (illustrative model) | rates=[0.22, 0.0666666667] | difference=0.153333333 | z=7.57910056 | p=3.4795873e-14 | ci=[0.114641852, 0.192024815]
+034,065 trial defect_count | rates=[0.232, 0.096875] | difference=0.135125 | z=4.05121878 | p=5.09515384e-05 | ci=[0.0663658885, 0.203884112]
+065,069 final defect_count (illustrative model) | rates=[0.251666667, 0.0666666667] | difference=0.185 | z=8.03167812 | p=9.61483544e-16 | ci=[0.139854598, 0.230145402]
+035 Pearson independence test | expected=[[70.7142857, 19.2857143], [39.2857143, 10.7142857]] | chi_square=5.16255892 | df=1 | p=0.0230788698
+070 zero out-of-weight-spec illustrative exact upper bound | upper=0.00498044338
+036–042,066 reference group size 5 | center=99.86824 | avg_range=1.6152 | avg_sd=0.675134602 | xbar_R=[98.9362696, 99.86824, 100.80021] | R=[0, 1.6152, 3.4145328] | xbar_s=[98.9048229, 99.86824, 100.831657] | s=[0, 0.675134602, 1.41035618] | within_sd=0.694411006 | cp=0.960046228 | cpk=0.896798382 | sample_outside_spec=0 | group_17_avg=99.642
+036–042,066 monitor group size 5 | center=100.13984 | avg_range=2.0796 | avg_sd=0.833767018 | xbar_R=[98.9399108, 100.13984, 101.339769] | R=[0, 2.0796, 4.3962744] | xbar_s=[98.9500545, 100.13984, 101.329626] | s=[0, 0.833767018, 1.7417393] | within_sd=0.894067068 | cp=0.745656216 | cpk=0.693519933 | sample_outside_spec=3 | group_17_avg=102.474
+036–042,066 post_trial group size 5 | center=100.00992 | avg_range=1.0036 | avg_sd=0.390493754 | xbar_R=[99.4308428, 100.00992, 100.588997] | R=[0, 1.0036, 2.1216104] | xbar_s=[99.4526854, 100.00992, 100.567155] | s=[0, 0.390493754, 0.815741453] | within_sd=0.431470335 | cp=1.54510429 | cpk=1.53744057 | sample_outside_spec=0 | group_17_avg=100.218
+038 individual reference | X=[97.5523, 99.9064, 102.2605] | MR=[0, 0.885, 2.891295] | point_28=101.89
+039–040 fixed | p_center=0.1084 | u_center=0.1124
+039–040 fixed inspected=100 | p_limits=[0.0151345209, 0.1084, 0.201665479] | u_limits=[0.0118216723, 0.1124, 0.212978328]
+039–040 fixed counts | np_limits=[1.51345209, 10.84, 20.1665479] | c_limits=[1.18216723, 11.24, 21.2978328]
+039–040 variable | p_center=0.1132 | u_center=0.1176
+039–040 variable inspected=80 | p_limits=[0.00692959961, 0.1132, 0.2194704] | u_limits=[0.00257826292, 0.1176, 0.232621737]
+039–040 variable inspected=90 | p_limits=[0.0130073057, 0.1132, 0.213392694] | u_limits=[0.00915646631, 0.1176, 0.226043534]
+039–040 variable inspected=100 | p_limits=[0.0181488643, 0.1132, 0.208251136] | u_limits=[0.0147214308, 0.1176, 0.220478569]
+039–040 variable inspected=110 | p_limits=[0.022572298, 0.1132, 0.203827702] | u_limits=[0.019509133, 0.1176, 0.215690867]
+039–040 variable inspected=120 | p_limits=[0.0264305814, 0.1132, 0.199969419] | u_limits=[0.0236851449, 0.1176, 0.211514855]
+043–045,066 inspection lot | n=50 | mean=100.0038 | sd=0.805749467 | min=98.55 | max=102.06 | outside=1 | min_stat=98.3923011 | max_stat=101.615299
+044 OC endpoint probabilities | p=[0.01, 0.1] | n50_c2=[0.986182729, 0.111728756] | n100_c2=[0.920626798, 0.00194488465]
+045 theoretical known sigma | required_n=7.8452296 | k_min=1.73464847 | k_max=1.7448043
+046 gauge A | bias=0.008 | repeat_sd=0.0910860399 | df=20
+046 gauge B | bias=0.247666667 | repeat_sd=0.106442473 | df=20
+010,050–052,056,067 regression quality_score | r=-0.803977716 | slope=-1.20353692 | intercept=106.226314 | r_squared=0.646380169 | ss=[96.8880667, 62.6265249, 34.2615418] | F=51.1810795 | p=8.73259611e-08
+010,050–052,056,067 regression defect_count | r=0.563882978 | slope=0.735045819 | intercept=-14.0891519 | r_squared=0.317964013 | ss=[73.4666667, 23.3597561, 50.1069105] | F=13.0535522 | p=0.00117367882
+050 line A | r=-0.947702196
+050 line B | r=-0.709340112
+050 line C | r=-0.861844801
+054 one-way ANOVA M1 | means=[75.696, 72.886, 75.22] | F=26.3150146 | p=4.09714526e-05
+055,067 two-way ANOVA repeats=5 | cells={"('M1', 'H')": 75.22, "('M1', 'L')": 72.886, "('M1', 'M')": 75.696, "('M2', 'H')": 78.818, "('M2', 'L')": 74.336, "('M2', 'M')": 77.318} | ss_a=37.0740833 | ss_b=67.5447467 | ss_interaction_or_additive_residual=7.12338667 | ss_within=12.43652
+055,067 two-way ANOVA repeats=1 | cells={"('M1', 'H')": 74.64, "('M1', 'L')": 72.43, "('M1', 'M')": 75.38, "('M2', 'H')": 79.45, "('M2', 'L')": 74.46, "('M2', 'M')": 76.59} | ss_a=10.8004167 | ss_b=13.6901333 | ss_interaction_or_additive_residual=3.56013333 | ss_within=0
+056,067 confirmation | means=[77.7825, 74.335] | difference=3.4475 | t=10.2684635 | df=19.8365993 | ci=[2.74679551, 4.14820449]
+057–059 baseline/cooler | uptime=635.91 | failures=8 | mtbf=79.48875 | mttr=3.295 | rate=0.0125803966 | model_R24=0.739390177 | observed_availability=0.960197503
+057–059 baseline/mixer | uptime=674.65 | failures=8 | mtbf=84.33125 | mttr=3.49125 | rate=0.0118580004 | model_R24=0.752321131 | observed_availability=0.96024652
+057–059 baseline/molder | uptime=643.91 | failures=8 | mtbf=80.48875 | mttr=3.4025 | rate=0.0124240965 | model_R24=0.742168987 | observed_availability=0.959441539
+057–059 baseline/wrapper | uptime=764.49 | failures=8 | mtbf=95.56125 | mttr=3.9125 | rate=0.0104644927 | model_R24=0.77790737 | observed_availability=0.960668015
+057–059 final/cooler | uptime=982.37 | failures=8 | mtbf=122.79625 | mttr=3.81625 | rate=0.00814357116 | model_R24=0.822467996 | observed_availability=0.969858821
+057–059 final/mixer | uptime=1039.11 | failures=8 | mtbf=129.88875 | mttr=3.205 | rate=0.00769889617 | model_R24=0.831292544 | observed_availability=0.97591923
+057–059 final/molder | uptime=1164.8 | failures=8 | mtbf=145.6 | mttr=4.14875 | rate=0.00686813187 | model_R24=0.848033478 | observed_availability=0.972295261
+057–059 final/wrapper | uptime=1148.1 | failures=8 | mtbf=143.5125 | mttr=4.285 | rate=0.00696803414 | model_R24=0.846002623 | observed_availability=0.971007629
