@@ -5,7 +5,7 @@ are used. Values are for comparison with article claims at the stated precision.
 """
 
 from collections import defaultdict
-from math import comb, exp, sqrt
+from math import comb, exp, prod, sqrt
 from statistics import mean, stdev, variance
 from typing import NamedTuple
 
@@ -228,7 +228,13 @@ def regression_and_experiments():
     m1 = [r for r in doe if r["material"] == "M1"]
     group_values = [values(r, "quality_score") for r in group_by(m1, "condition").values()]
     test = stats.f_oneway(*group_values)
-    report("054 one-way ANOVA M1", means=list(map(mean, group_values)), F=test.statistic, p=test.pvalue)
+    grand_m1 = mean(values(m1, "quality_score"))
+    ss_within = sum((len(group)-1)*variance(group) for group in group_values)
+    ss_between = sum(len(group)*(mean(group)-grand_m1)**2 for group in group_values)
+    report("054 one-way ANOVA M1", means=list(map(mean, group_values)),
+           ss=[ss_between, ss_within, ss_between+ss_within],
+           df=[len(group_values)-1, len(m1)-len(group_values), len(m1)-1],
+           F=test.statistic, p=test.pvalue)
     for selected in (doe, [r for r in doe if r["replicate"] == "1"]):
         grand = mean(values(selected, "quality_score"))
         cells = group_by(selected, "material", "condition")
@@ -240,9 +246,26 @@ def regression_and_experiments():
         ss_b = len(a)*reps*sum((v-grand)**2 for v in b.values())
         ss_ab = reps*sum((v-a[i]-b[j]+grand)**2 for (i, j), v in means.items())
         ss_error = sum((float(r["quality_score"])-means[key])**2 for key, sub in cells.items() for r in sub)
+        df_a, df_b = len(a)-1, len(b)-1
+        df_ab, df_within = df_a*df_b, len(cells)*(reps-1)
+        if df_within:
+            ms_error = ss_error/df_within
+            df = [df_a, df_b, df_ab, df_within]
+            ratios = [ss_a/df_a/ms_error, ss_b/df_b/ms_error, ss_ab/df_ab/ms_error]
+            p_values = [stats.f.sf(ratio, df_num, df_within)
+                        for ratio, df_num in zip(ratios, df)]
+        else:
+            # With no independent repeat, lack of additivity and random error
+            # cannot be estimated separately. Ratios assume an additive model.
+            ms_error = ss_ab/df_ab
+            df = [df_a, df_b, df_ab]
+            ratios = [ss_a/df_a/ms_error, ss_b/df_b/ms_error]
+            p_values = [stats.f.sf(ratio, df_num, df_ab)
+                        for ratio, df_num in zip(ratios, df)]
         report(f"055,067 two-way ANOVA repeats={reps}",
                cells={str(key): round(v, 6) for key, v in sorted(means.items())},
-               ss_a=ss_a, ss_b=ss_b, ss_interaction_or_additive_residual=ss_ab, ss_within=ss_error)
+               ss_a=ss_a, ss_b=ss_b, ss_interaction_or_additive_residual=ss_ab,
+               ss_within=ss_error, df=df, F=ratios, p=p_values)
     confirmation = group_by(read("confirmation"), "condition")
     candidate = values(confirmation[("candidate",)], "quality_score")
     reference = values(confirmation[("reference",)], "quality_score")
@@ -252,14 +275,22 @@ def regression_and_experiments():
 
 
 def reliability():
+    baseline_models = {}
     for (phase, equipment), rows in sorted(group_by(read("reliability"), "phase", "equipment").items()):
         uptime = sum(values(rows, "operating_h"))
         downtime = sum(values(rows, "repair_h"))
         failures = sum(values(rows, "failure"))
         rate = failures/uptime
+        if phase == "baseline":
+            baseline_models[equipment] = exp(-24*rate)
         report(f"057–059 {phase}/{equipment}", uptime=uptime, failures=failures,
                mtbf=uptime/failures, mttr=downtime/failures, rate=rate,
                model_R24=exp(-24*rate), observed_availability=uptime/(uptime+downtime))
+    wrapper = baseline_models.pop("wrapper")
+    other_stations = prod(baseline_models.values())
+    report("058 24-hour independent exponential models",
+           series=other_stations*wrapper, wrapper_parallel=1-(1-wrapper)**2,
+           series_with_wrapper_parallel=other_stations*(1-(1-wrapper)**2))
 
 
 def main():

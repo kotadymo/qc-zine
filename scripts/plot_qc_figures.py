@@ -39,10 +39,11 @@ def main():
         return np.array([[float(r["weight_g"]) for r in rr if r["phase"]==phase and int(r["group"])==g] for g in range(1,26)])
     ref,mon=groups("reference"),groups("monitor")
     xbar=ref.mean(axis=1).mean();rbar=np.ptp(ref,axis=1).mean();sbar=ref.std(axis=1,ddof=1).mean()
-    def chart(y,cl,lcl,ucl,name,ylabel):
-        fig,ax=plt.subplots();ax.plot(np.arange(1,len(y)+1),y,marker="o")
+    def chart(y,cl,lcl,ucl,name,ylabel,start=1):
+        order = np.arange(start, start+len(y))
+        fig,ax=plt.subplots();ax.plot(order,y,marker="o")
         for v,label,ls in [(cl,"CL","-"),(lcl,"LCL","--"),(ucl,"UCL","--")]:
-            ax.plot(np.arange(1,len(y)+1),np.broadcast_to(v,len(y)),ls,label=label)
+            ax.plot(order,np.broadcast_to(v,len(y)),ls,label=label)
         ax.set(xlabel="Sample order",ylabel=ylabel);ax.legend();save(fig,name)
     chart(mon.mean(axis=1),xbar,xbar-.577*rbar,xbar+.577*rbar,"037-xbar-r-mean","Group mean (g)")
     chart(np.ptp(mon,axis=1),rbar,0,2.114*rbar,"037-r","Range (g)")
@@ -52,7 +53,7 @@ def main():
     # First 25 observations define reference; all points displayed.
     cl=x[:25].mean();mrbar=np.abs(np.diff(x[:25])).mean()
     chart(x,cl,cl-2.66*mrbar,cl+2.66*mrbar,"038-individual","Weight (g)")
-    chart(np.abs(np.diff(x)),mrbar,0,3.267*mrbar,"038-moving-range","Moving range (g)")
+    chart(np.abs(np.diff(x)),mrbar,0,3.267*mrbar,"038-moving-range","Moving range (g)",start=2)
     for mode in ("fixed","variable"):
         r=[r for r in read("spc_counts") if r["mode"]==mode]
         n=np.array([int(z["inspected"]) for z in r]);k=np.array([int(z["nonconforming"]) for z in r]);c=np.array([int(z["defect_count"]) for z in r])

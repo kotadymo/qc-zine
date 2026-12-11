@@ -12,12 +12,15 @@ POSTS = ROOT / "blog" / "posts"
 VOID_TAGS = set("area base br col embed hr img input link meta param source track wbr".split())
 HEADER_REQUIRED = ("検索向け説明文", "ラベル", "ステータス", "使用データ", "アイキャッチ予定")
 AVATAR_ROOT = "https://raw.githubusercontent.com/kotadymo/blog-img/main/qc/icon/"
-EXERCISE = re.compile(r"(<ol\b[^>]*>.*?</ol>)\s*<details\b[^>]*>(.*?)</details>", re.S)
+CHOICES = r"<ol\b[^>]*>(?:(?!</?ol\b).)*</ol>"
+EXERCISE = re.compile(rf"({CHOICES})\s*<details\b[^>]*>(.*?)</details>", re.S)
 EXAM_SECTION = re.compile(r"<h2>大問(\d+)[^<]*</h2>(.*?)(?=<h2>|$)", re.S)
 EXAM_QUESTION = re.compile(r"<h[34]>(\d+-\d+)[^<]*</h[34]>\s*(<ol\b[^>]*>.*?</ol>)", re.S)
 EXAM_KEY = re.compile(r"<strong>(\d+-\d+)[：:]\s*正解\s*([0-9]+)")
 ANSWER = re.compile(r"正解\s*[:：]?\s*([0-9]+)")
 MATH = re.compile(r"\\(\(|\)|\[|\])")
+NEXT_EPISODE = re.compile(r"次回[、：:\s]*第\s*(\d{1,3})\s*話(?:「([^」]+)」)?")
+BLOGGER_TITLE = re.compile(r"^Bloggerタイトル: (.*)【\d{3}】$", re.M)
 
 
 class ArticleParser(HTMLParser):
@@ -112,7 +115,7 @@ def validate_answer(label, choices, answer, errors):
         errors.append(f"question {label}: missing or invalid answer number")
 
 
-def validate(post, learning_units):
+def validate(post, learning_units, title_by_episode):
     text = post.read_text(encoding="utf-8")
     parsed, characters, question_count = metrics(text)
     errors = parsed.errors.copy()
@@ -166,6 +169,16 @@ def validate(post, learning_units):
             validate_answer(index, choices, answer[1] if answer else None, errors)
     if math_error := validate_math(text):
         errors.append(math_error)
+    episode = int(ep)
+    next_episodes = NEXT_EPISODE.findall("".join(parsed.visible))
+    if episode < 70:
+        if {int(number) for number, _ in next_episodes} != {episode+1}:
+            errors.append("missing or inconsistent next episode number")
+        for _, title in next_episodes:
+            if title and title != title_by_episode.get(episode+1):
+                errors.append(f"next episode title does not match episode {episode+1:03d}")
+    elif next_episodes:
+        errors.append("final episode has a numbered next episode teaser")
     if not 3000 <= characters <= 6000:
         warnings.append(f"{characters} characters outside 3000–6000; editorial assessment required")
     return characters, question_count, errors, warnings
@@ -178,6 +191,16 @@ def main():
     posts = sorted(POSTS.glob("*.html"))
     if [p.name[:3] for p in posts] != [f"{n:03d}" for n in range(1, 71)]:
         parser.exit(1, "Expected exactly one HTML article for each episode 001–070\n")
+    title_by_episode = {}
+    used_units = set()
+    for post in posts:
+        text = post.read_text(encoding="utf-8")
+        match = BLOGGER_TITLE.search(text)
+        if match:
+            title_by_episode[int(post.name[:3])] = match[1].rsplit("｜", 1)[-1].strip()
+        unit_line = re.search(r"^対応学習単位:(.*)$", text, re.M)
+        if unit_line:
+            used_units.update(re.findall(r"\bM\d{3}\b", unit_line[1]))
     if args.episode:
         if not set(args.episode) <= set(range(1, 71)):
             parser.error("episode must be 1–70")
@@ -186,10 +209,12 @@ def main():
         parser.exit(1, "Shared dialogue CSS is missing\n")
     mapping = (ROOT / "docs/syllabus-mapping.md").read_text(encoding="utf-8")
     units = set(re.findall(r"^\| (M\d{3}) ", mapping, re.M))
+    if not args.episode and (unassigned := units - used_units):
+        parser.exit(1, f"Learning units missing from article metadata: {sorted(unassigned)}\n")
     lengths = []
     questions = failures = warnings = 0
     for post in posts:
-        count, quiz_count, errors, notices = validate(post, units)
+        count, quiz_count, errors, notices = validate(post, units, title_by_episode)
         lengths.append(count)
         questions += quiz_count
         failures += len(errors)

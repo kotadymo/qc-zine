@@ -47,9 +47,9 @@
 050 line A | r=-0.947702196
 050 line B | r=-0.709340112
 050 line C | r=-0.861844801
-054 one-way ANOVA M1 | means=[75.696, 72.886, 75.22] | F=26.3150146 | p=4.09714526e-05
-055,067 two-way ANOVA repeats=5 | cells={"('M1', 'H')": 75.22, "('M1', 'L')": 72.886, "('M1', 'M')": 75.696, "('M2', 'H')": 78.818, "('M2', 'L')": 74.336, "('M2', 'M')": 77.318} | ss_a=37.0740833 | ss_b=67.5447467 | ss_interaction_or_additive_residual=7.12338667 | ss_within=12.43652
-055,067 two-way ANOVA repeats=1 | cells={"('M1', 'H')": 74.64, "('M1', 'L')": 72.43, "('M1', 'M')": 75.38, "('M2', 'H')": 79.45, "('M2', 'L')": 74.46, "('M2', 'M')": 76.59} | ss_a=10.8004167 | ss_b=13.6901333 | ss_interaction_or_additive_residual=3.56013333 | ss_within=0
+054 one-way ANOVA M1 | means=[75.696, 72.886, 75.22] | ss=[22.6170533, 5.15684, 27.7738933] | df=[2, 12, 14] | F=26.3150146 | p=4.09714526e-05
+055,067 two-way ANOVA repeats=5 | cells={"('M1', 'H')": 75.22, "('M1', 'L')": 72.886, "('M1', 'M')": 75.696, "('M2', 'H')": 78.818, "('M2', 'L')": 74.336, "('M2', 'M')": 77.318} | ss_a=37.0740833 | ss_b=67.5447467 | ss_interaction_or_additive_residual=7.12338667 | ss_within=12.43652 | df=[1, 2, 2, 24] | F=[71.5455771, 65.1739361, 6.87335686] | p=[1.16061246e-08, 1.99768559e-10, 0.0043650089]
+055,067 two-way ANOVA repeats=1 | cells={"('M1', 'H')": 74.64, "('M1', 'L')": 72.43, "('M1', 'M')": 75.38, "('M2', 'H')": 79.45, "('M2', 'L')": 74.46, "('M2', 'M')": 76.59} | ss_a=10.8004167 | ss_b=13.6901333 | ss_interaction_or_additive_residual=3.56013333 | ss_within=0 | df=[1, 2, 2] | F=[6.06742257, 3.84539905] | p=[0.13276915, 0.206381351]
 056,067 confirmation | means=[77.7825, 74.335] | difference=3.4475 | t=10.2684635 | df=19.8365993 | ci=[2.74679551, 4.14820449]
 057–059 baseline/cooler | uptime=635.91 | failures=8 | mtbf=79.48875 | mttr=3.295 | rate=0.0125803966 | model_R24=0.739390177 | observed_availability=0.960197503
 057–059 baseline/mixer | uptime=674.65 | failures=8 | mtbf=84.33125 | mttr=3.49125 | rate=0.0118580004 | model_R24=0.752321131 | observed_availability=0.96024652
@@ -59,3 +59,4 @@
 057–059 final/mixer | uptime=1039.11 | failures=8 | mtbf=129.88875 | mttr=3.205 | rate=0.00769889617 | model_R24=0.831292544 | observed_availability=0.97591923
 057–059 final/molder | uptime=1164.8 | failures=8 | mtbf=145.6 | mttr=4.14875 | rate=0.00686813187 | model_R24=0.848033478 | observed_availability=0.972295261
 057–059 final/wrapper | uptime=1148.1 | failures=8 | mtbf=143.5125 | mttr=4.285 | rate=0.00696803414 | model_R24=0.846002623 | observed_availability=0.971007629
+058 24-hour independent exponential models | series=0.321149777 | wrapper_parallel=0.950674864 | series_with_wrapper_parallel=0.392474776

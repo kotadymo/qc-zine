@@ -219,7 +219,8 @@ def control(y,cl,lcl,ucl,title,ylabel,x=None,split=None):
         ax.plot(x,np.broadcast_to(v,len(y)),color=col,ls=ls,label=name)
     bad=(y<lcl)|(y>ucl);ax.scatter(x[bad],y[bad],color=RED,zorder=5,label="限界超過" if bad.any() else None)
     if split is not None:ax.axvline(split,color=BLUE,ls=":",label="基準期間の終了")
-    ax.legend(ncol=2);return fig
+    fig.legend(loc="outside lower center", ncol=3)
+    return fig
 def spc(kind):
     m,r,s=limits();v=groups("monitor")
     if kind=="r":return control(np.ptp(v,axis=1),r,0,2.114*r,"R管理図","範囲（g）")
