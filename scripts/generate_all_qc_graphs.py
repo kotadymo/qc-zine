@@ -124,9 +124,13 @@ def daily():
 @register(13,2,"ライン別比較・構成","items.csv")
 def comparison():
     fig,axes=plt.subplots(1,2,figsize=(9,4.5),layout="constrained")
-    n=[num("items","nonconforming",phase="baseline",line=l).sum() for l in "ABC"]
-    rect=axes[0].bar(list("ABC"),n,color=COLORS);axes[0].bar_label(rect);axes[0].set(title="ライン別不適合品数",ylabel="個")
-    axes[1].pie(n,labels=list("ABC"),colors=COLORS,autopct="%1.1f%%");axes[1].set_title("不適合品132個の構成")
+    line_rates=rates("baseline")
+    rect=axes[0].bar(list("ABC"),line_rates,color=COLORS)
+    axes[0].bar_label(rect,fmt="%.1f%%")
+    axes[0].set(title="ライン別不適合品率",ylabel="不適合品率（%）",ylim=(0,40))
+    defect_counts=counts("baseline")
+    axes[1].pie(defect_counts,labels=LABELS,colors=COLORS,autopct="%1.1f%%")
+    axes[1].set_title(f"不適合{defect_counts.sum()}件の種類別構成")
     return fig
 @register(22,1,"平均が同じ標本の分布","独立教材例")
 def desc():
@@ -211,13 +215,18 @@ def groups(phase):
     return np.array([num("spc_weights","weight_g",phase=phase,group=g) for g in range(1,26)])
 def limits():
     ref=groups("reference");return ref.mean(),np.ptp(ref,axis=1).mean(),ref.std(axis=1,ddof=1).mean()
-def control(y,cl,lcl,ucl,title,ylabel,x=None,split=None):
+def control(y,cl,lcl,ucl,title,ylabel,x=None,split=None,highlight_x=None):
     y=np.asarray(y);x=np.arange(1,len(y)+1) if x is None else np.asarray(x)
     fig,ax=figure(title,"観測順／群番号",ylabel)
     ax.plot(x,y,"o-",color=BROWN,ms=3)
     for v,name,col,ls in [(cl,"CL","#777777","-"),(lcl,"LCL",RED,"--"),(ucl,"UCL",RED,"--")]:
         ax.plot(x,np.broadcast_to(v,len(y)),color=col,ls=ls,label=name)
     bad=(y<lcl)|(y>ucl);ax.scatter(x[bad],y[bad],color=RED,zorder=5,label="限界超過" if bad.any() else None)
+    if highlight_x is not None:
+        selected=np.isin(x,highlight_x)
+        within=selected & ~bad
+        if within.any():
+            ax.scatter(x[within],y[within],color=BLUE,zorder=6,label="第28点（限界内）")
     if split is not None:ax.axvline(split,color=BLUE,ls=":",label="基準期間の終了")
     fig.legend(loc="outside lower center", ncol=3)
     return fig
@@ -233,11 +242,11 @@ for idx,k in enumerate(("r","xr","s","xs"),1):
 @register(38,1,"MR管理図","spc_individual.csv")
 def mr():
     w=num("spc_individual","weight_g");r=np.abs(np.diff(w));cl=r[:24].mean()
-    return control(r,cl,0,3.267*cl,"MR管理図（基準：最初の25点）","移動範囲（g）",np.arange(2,len(w)+1),25.5)
+    return control(r,cl,0,3.267*cl,"MR管理図（基準：最初の25点）","移動範囲（g）",np.arange(2,len(w)+1),25.5,highlight_x=[28])
 @register(38,2,"X管理図","spc_individual.csv")
 def individual():
     w=num("spc_individual","weight_g");cl=w[:25].mean();mr=np.abs(np.diff(w[:25])).mean()
-    return control(w,cl,cl-2.66*mr,cl+2.66*mr,"X管理図（基準：最初の25点）","重量（g）",split=25.5)
+    return control(w,cl,cl-2.66*mr,cl+2.66*mr,"X管理図（基準：最初の25点）","重量（g）",split=25.5,highlight_x=[28])
 def count_control(kind):
     mode="variable" if kind in ("p","u") else "fixed"
     r=data("spc_counts",mode=mode);n=arr(r,"inspected");k=arr(r,"nonconforming");c=arr(r,"defect_count")
